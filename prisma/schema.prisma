@@ -1,0 +1,22 @@
+// Prisma schema for the geopolitical strategy game
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model GameSession {
+  id           String   @id @default(cuid())
+  playerNation String
+  difficulty   String
+  turnNumber   Int      @default(1)
+  stateJson    String   // full serialized GameState
+  logJson      String   @default("[]") // history of turn results
+  status       String   @default("active") // active | won | lost | archived
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
